@@ -40,23 +40,36 @@ This project reproduces and adapts an existing RAG evaluation framework using an
 
 ## System Architecture
 
-Enterprise Knowledge Base  
-↓  
-Document Chunking  
-↓  
-Hugging Face Embeddings  
-↓  
-ChromaDB Vector Database  
-↓  
-Retrieval, Filtering and Reranking  
-↓  
-LLM Response Generation  
-↓  
-Four-Layer Evaluation Framework  
-↓  
-Automated Release Gate  
-↓  
-Streamlit Dashboard
+```mermaid
+flowchart TD
+    A[Enterprise Security Documents] --> B[Document Chunking]
+    B --> C[Hugging Face Embeddings]
+    C --> D[ChromaDB Vector Database]
+
+    D --> E1[V1 - Basic RAG]
+    D --> E2[V2 - Optimized RAG]
+    D --> E3[V3 - Production RAG]
+
+    E1 --> F[LLM Generation - GPT-OSS-20B]
+    E2 --> F
+    E3 --> F
+
+    F --> G[50 Benchmark Test Cases]
+
+    G --> H1[Retrieval Quality]
+    G --> H2[Generation Quality]
+    G --> H3[Enterprise Security]
+    G --> H4[Operational Performance]
+
+    H1 --> I[Automated Release Gate]
+    H2 --> I
+    H3 --> I
+    H4 --> I
+
+    I --> J[Pytest Validation]
+    I --> K[Streamlit Dashboard]
+```
+
 
 ## Pipeline Configurations
 
