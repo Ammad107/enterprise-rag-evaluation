@@ -121,6 +121,13 @@ The same 50-case benchmark was executed across three RAG pipelines, resulting in
 | Operational failure rate | 0% | 0% | 2% |
 | Release-gate failures | 6 | 5 | 1 |
 
+## Benchmark Visualization
+
+![RAG Evaluation Results](rag-benchmark-results.png)
+
+Comparison of three RAG pipelines evaluated using
+50 test cases per pipeline and GPT-OSS-20B.
+
 ## Key Findings
 
 - V3 improved the enterprise pass rate from 74% to 96%.
